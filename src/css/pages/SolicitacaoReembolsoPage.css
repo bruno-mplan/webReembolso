@@ -1,0 +1,142 @@
+.reembolso-shell {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: transparent;
+  font-family: var(--font-family-sans-serif, 'Inter', system-ui, sans-serif);
+}
+
+.reembolso-card {
+  width: 100%;
+  max-width: 420px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 10px 20px -4px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.reembolso-card:hover {
+  box-shadow:
+    0 12px 24px -8px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.reembolso-logo-wrap {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.reembolso-logo {
+  max-width: 180px;
+  max-height: 56px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.reembolso-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 6px;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.reembolso-subtitle {
+  font-size: 0.9375rem;
+  color: #64748b;
+  margin-bottom: 24px;
+  line-height: 1.45;
+}
+
+.reembolso-form {
+  margin-bottom: 20px;
+}
+
+.reembolso-form label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+  letter-spacing: 0.01em;
+}
+
+.reembolso-form .form-control {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  padding: 0 14px;
+  font-size: 1rem;
+  color: #0f172a;
+  background: #f8fafc;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.reembolso-form .form-control::placeholder {
+  color: #94a3b8;
+}
+
+.reembolso-form .form-control:hover {
+  border-color: #cbd5e1;
+  background: #fff;
+}
+
+.reembolso-form .form-control:focus {
+  border-color: #3b82f6;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+  outline: none;
+}
+
+.reembolso-btn.btn {
+  height: 48px;
+  border-radius: 12px;
+  margin-top: 8px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: none;
+  background: var(--primary-color);
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: transform 0.15s ease, background 0.2s ease;
+}
+
+.reembolso-btn.btn:hover,
+.reembolso-btn.btn:focus {
+  background: var(--primary-color-hover);
+  color: #fff;
+  border: none;
+}
+
+.reembolso-btn.btn:active {
+  transform: scale(0.99);
+}
+
+.reembolso-demo-hint {
+  margin-top: 16px;
+  margin-bottom: 0;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+.reembolso-demo-link {
+  color: #64748b;
+  text-decoration: none;
+}
+
+.reembolso-demo-link:hover {
+  color: #3b82f6;
+  text-decoration: underline;
+}

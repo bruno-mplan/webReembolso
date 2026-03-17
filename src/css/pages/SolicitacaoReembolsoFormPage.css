@@ -1,0 +1,1016 @@
+/* ========== PADRONIZAÇÃO DE LAYOUT ==========
+   - Página: shell transparente para deixar o fundo/partículas visíveis
+   - Card e todo conteúdo dentro: fundo #fff (branco). Blocos internos = branco + borda #e2e8f0
+   - Inputs/selects/textarea: fundo #fff. Apenas :disabled com #f1f5f9
+   - Botões secundários (Voltar, opções, Adicionar): fundo #fff + borda; hover #f8fafc
+   ========================================== */
+
+.reembolso-form-shell {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  padding: 24px 16px 48px;
+  background: transparent;
+  font-family: var(--font-family-sans-serif, 'Inter', system-ui, sans-serif);
+}
+
+.reembolso-form-logo-wrap {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.reembolso-form-logo {
+  max-width: 160px;
+  max-height: 48px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: inline-block;
+}
+
+.reembolso-form-page-title {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 28px;
+  letter-spacing: -0.02em;
+}
+
+/* Stepper: um pouco maior, linha contínua */
+.reembolso-stepper {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto 36px;
+  padding: 0 12px;
+}
+
+.stepper-track {
+  position: absolute;
+  left: 48px;
+  right: 48px;
+  top: 20px;
+  height: 2px;
+  background: #d1d5db;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.stepper-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.stepper-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #d1d5db;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.stepper-item.active .stepper-circle {
+  background: var(--primary-color);
+  color: #fff;
+}
+
+.stepper-item.done .stepper-circle {
+  background: #9ca3af;
+  color: #fff;
+}
+
+.stepper-num,
+.stepper-check {
+  line-height: 1;
+}
+
+.stepper-check {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.stepper-label {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stepper-item.active .stepper-label {
+  color: #0f172a;
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .reembolso-stepper {
+    padding: 0 6px;
+  }
+  .stepper-track {
+    left: 28px;
+    right: 28px;
+    top: 18px;
+  }
+  .stepper-circle {
+    width: 36px;
+    height: 36px;
+    font-size: 0.875rem;
+    margin-bottom: 8px;
+  }
+  .stepper-label {
+    font-size: 0.6875rem;
+    white-space: normal;
+    line-height: 1.15;
+  }
+}
+
+/* Card: mesmo padrão da tela inicial (border-radius 20px, sombra) */
+.reembolso-form-card {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 24px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.06),
+    0 10px 20px -4px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.reembolso-form-card-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.reembolso-form-card-subtitle {
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-bottom: 24px;
+  line-height: 1.45;
+}
+
+/* Dados do beneficiário: grid 2 colunas, sem caixa cinza */
+.reembolso-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 32px;
+  margin-bottom: 32px;
+}
+
+.reembolso-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.reembolso-info-label {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.reembolso-info-value {
+  font-size: 0.9375rem;
+  color: #0f172a;
+  font-weight: 500;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+@media (max-width: 560px) {
+  .reembolso-info-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Contato: E-mail, Telefone, Celular */
+.reembolso-form-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .reembolso-form-contact {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reembolso-form-group label {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 8px;
+}
+
+/* Input: borda padrão do app */
+.reembolso-form-group .form-control {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 0 14px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+  color: #0f172a;
+}
+
+.reembolso-form-group .form-control:hover {
+  border-color: #cbd5e1;
+}
+
+.reembolso-form-group .form-control:focus {
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 37, 99, 235), 0.15);
+  outline: none;
+}
+
+/* Select: mesmo border-radius e altura do input (padronizado em todo o formulário) */
+.reembolso-form-group select.form-control,
+.reembolso-form-card select.form-control,
+.reembolso-form-card select {
+  height: 48px !important;
+  min-height: 48px;
+  border-radius: 12px !important;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  padding: 0 40px 0 14px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  box-sizing: border-box;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  color: #0f172a;
+}
+
+.reembolso-form-group select.form-control:hover,
+.reembolso-form-card select.form-control:hover,
+.reembolso-form-card select:hover {
+  border-color: #cbd5e1;
+}
+
+.reembolso-form-group select.form-control:focus,
+.reembolso-form-card select.form-control:focus,
+.reembolso-form-card select:focus {
+  border-color: var(--primary-color);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 37, 99, 235), 0.15);
+  outline: none;
+}
+
+.reembolso-form-group input.form-control,
+.reembolso-form-group textarea.form-control {
+  padding-right: 14px;
+}
+
+/* Estado disabled: cinza leve e cursor padrão, sem hover */
+.reembolso-form-group .form-control:disabled,
+.reembolso-form-group .form-control[readonly] {
+  background-color: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: default;
+  box-shadow: none;
+}
+
+.reembolso-form-group .form-control:disabled:hover,
+.reembolso-form-group .form-control[readonly]:hover {
+  border-color: #e2e8f0;
+}
+
+/* Ações: botões com ícone e texto padronizados */
+.reembolso-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 28px;
+  margin-top: 4px;
+}
+
+.reembolso-form-actions .btn.btn-voltar,
+.reembolso-form-actions .btn.btn-continuar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-size: 1rem;
+}
+
+.reembolso-form-actions .btn-voltar .bi,
+.reembolso-form-actions .btn-continuar .bi {
+  font-size: 1.125rem;
+  margin: 0;
+  line-height: 1;
+}
+
+.btn-voltar {
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+}
+
+.btn-voltar:hover {
+  background: #f8fafc;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.btn-continuar,
+.reembolso-form-actions .btn.btn-primary.btn-continuar {
+  background: var(--primary-color) !important;
+  border: none !important;
+  border-color: var(--primary-color) !important;
+  color: #fff !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.btn-continuar:hover,
+.reembolso-form-actions .btn.btn-primary.btn-continuar:hover {
+  background: var(--primary-color-hover) !important;
+  border-color: var(--primary-color-hover) !important;
+  color: #fff !important;
+}
+
+/* Step 2: Motivo */
+.reembolso-motivo-opcoes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.motivo-opt {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #0f172a;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.motivo-opt:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.motivo-opt.selected {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.reembolso-motivo-section {
+  margin-bottom: 24px;
+}
+
+.reembolso-motivo-pergunta {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.reembolso-sim-nao {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.btn-sim-nao {
+  padding: 10px 24px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-sim-nao:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.btn-sim-nao.selected {
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+  color: #fff;
+}
+
+.motivo-protocolo .form-control {
+  max-width: 280px;
+}
+
+.reembolso-form-group textarea.form-control {
+  min-height: 100px;
+  padding: 12px 14px;
+  resize: vertical;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.reembolso-form-group textarea.form-control:focus {
+  border-color: var(--primary-color);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 37, 99, 235), 0.15);
+  outline: none;
+}
+
+/* Step 3: Atendimento - 2 campos por linha em grid */
+.reembolso-atendimento-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  margin-bottom: 28px;
+}
+
+.reembolso-atendimento-grid .reembolso-form-group {
+  margin-bottom: 0;
+}
+@media (max-width: 640px) {
+  .reembolso-atendimento-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* Step 4: Procedimento */
+.reembolso-procedimento-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.reembolso-procedimento-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.reembolso-procedimento-titulo {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.reembolso-procedimento-remover {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.reembolso-procedimento-remover:hover {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+.reembolso-procedimento-row {
+  display: grid;
+  grid-template-columns: 1fr 100px 140px;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.reembolso-procedimento-row .reembolso-form-group {
+  margin-bottom: 0;
+}
+
+.reembolso-procedimento-card .reembolso-form-group {
+  margin-bottom: 16px;
+}
+
+.reembolso-procedimento-card .reembolso-form-group:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 560px) {
+  .reembolso-procedimento-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.reembolso-btn-adicionar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 20px;
+  margin-bottom: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.reembolso-btn-adicionar .bi {
+  font-size: 1.125rem;
+  margin: 0;
+  line-height: 1;
+}
+
+.reembolso-btn-adicionar:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.reembolso-total-procedimentos {
+  text-align: right;
+  font-size: 0.9375rem;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.reembolso-total-valor {
+  color: var(--primary-color);
+  margin-left: 4px;
+}
+
+/* Step 5: Financeiro – mesmo padrão: branco + borda */
+.reembolso-financeiro-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.reembolso-financeiro-banner-label {
+  color: #475569;
+}
+
+.reembolso-financeiro-banner-valor {
+  font-size: 1.05rem;
+  color: var(--primary-color);
+}
+
+.reembolso-financeiro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 28px;
+  margin-bottom: 24px;
+}
+
+.reembolso-financeiro-grid .reembolso-form-group {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .reembolso-financeiro-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+.reembolso-transporte-card {
+  margin-bottom: 24px;
+  padding: 18px 18px 16px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+}
+
+.reembolso-transporte-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.reembolso-transporte-header label.reembolso-transporte-titulo {
+  margin: 0;
+  cursor: pointer;
+  line-height: 22px;
+  display: flex;
+  align-items: center;
+}
+
+/* Checkbox moderno e arredondado – alinhado ao texto */
+.reembolso-transporte-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  min-height: 22px;
+  margin: 0;
+  border: 2px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.reembolso-transporte-toggle:hover {
+  border-color: #94a3b8;
+}
+
+.reembolso-transporte-toggle:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.reembolso-transporte-toggle:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 37, 99, 235), 0.25);
+}
+
+.reembolso-transporte-titulo {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  line-height: 22px;
+}
+
+.reembolso-transporte-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  margin-top: 8px;
+}
+
+.reembolso-transporte-grid .reembolso-form-group {
+  margin-bottom: 0;
+}
+
+.reembolso-transporte-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .reembolso-transporte-grid {
+    grid-template-columns: 1fr;
+  }
+  .reembolso-transporte-full {
+    grid-column: 1;
+  }
+}
+
+.reembolso-financeiro-resumo {
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #334155;
+  font-size: 0.9rem;
+}
+
+.reembolso-financeiro-resumo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.reembolso-financeiro-resumo-row:last-child {
+  margin-bottom: 0;
+}
+
+.reembolso-financeiro-resumo-label {
+  font-weight: 500;
+  color: #475569;
+}
+
+.reembolso-financeiro-resumo-valor {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.reembolso-financeiro-resumo-total {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.reembolso-financeiro-resumo-total .reembolso-financeiro-resumo-label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.reembolso-financeiro-resumo-total .reembolso-financeiro-resumo-valor {
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.reembolso-conta-tabs {
+  display: flex;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.reembolso-conta-tab {
+  flex: 1;
+  text-align: center;
+  padding: 10px 16px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  background: #ffffff;
+  color: #64748b;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.reembolso-conta-tab.ativo {
+  background: var(--primary-color);
+  color: #ffffff;
+}
+
+.reembolso-conta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+}
+
+.reembolso-conta-grid .reembolso-form-group {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .reembolso-conta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Step 6: Documentos */
+.reembolso-docs-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  border-radius: 12px;
+  border: 1px solid #fde68a;
+  background: #fefce8;
+}
+
+.reembolso-docs-alert-icon {
+  font-size: 1.25rem;
+  color: #ea580c;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.reembolso-docs-alert-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.reembolso-docs-alert-title {
+  display: block;
+  font-size: 0.9375rem;
+  color: #c2410c;
+  margin-bottom: 4px;
+}
+
+.reembolso-docs-alert-text {
+  font-size: 0.875rem;
+  color: #78716c;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.reembolso-upload-input {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.reembolso-upload-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 180px;
+  padding: 28px 24px;
+  margin-bottom: 8px;
+  border: 2px dashed #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.reembolso-upload-zone:hover,
+.reembolso-upload-zone-drag {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.reembolso-upload-icon {
+  font-size: 2.25rem;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.reembolso-upload-text {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 4px;
+}
+
+.reembolso-upload-hint {
+  font-size: 0.8125rem;
+  color: #94a3b8;
+}
+
+.reembolso-upload-list {
+  margin-top: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reembolso-upload-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  font-size: 0.875rem;
+  color: #334155;
+}
+
+.reembolso-upload-item i:first-child {
+  color: #64748b;
+  font-size: 1.125rem;
+}
+
+.reembolso-upload-item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reembolso-upload-item-remove {
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.reembolso-upload-item-remove:hover {
+  color: #dc2626;
+  background: #fef2f2;
+}
+
+/* Step 7: Declaração */
+.reembolso-declaracao-card {
+  margin-top: 12px;
+  margin-bottom: 28px;
+  padding: 18px 18px 12px;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 12px 30px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.04);
+}
+
+.reembolso-declaracao-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-size: 0.9375rem;
+  color: #0f172a;
+}
+
+.reembolso-declaracao-item + .reembolso-declaracao-item {
+  margin-top: 6px;
+}
+
+.reembolso-declaracao-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #ffffff;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reembolso-declaracao-check.marcado {
+  border-color: var(--primary-color);
+  background-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(var(--primary-color-rgb, 37, 99, 235), 0.18);
+}
+
+.reembolso-declaracao-check.marcado::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #ffffff;
+}
+
+.reembolso-declaracao-text {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.btn-finalizar[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+

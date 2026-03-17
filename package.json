@@ -1,0 +1,37 @@
+{
+  "name": "webreembolso",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mantido e desenvolvido por Mplan Sistemas",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=/reembolso",
+    "serve": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
+  },
+  "dependencies": {
+    "axios": "^0.21.1",
+    "bootstrap": "^4.6.1",
+    "bootstrap-icons": "^1.13.1",
+    "bootstrap-vue": "^2.21.2",
+    "particles.js": "^2.0.0",
+    "vue": "^2.6.14",
+    "vue-router": "^3.5.3",
+    "vue-the-mask": "^0.11.1",
+    "vue-toastification": "^1.7.14",
+    "vuex": "^3.6.2",
+    "vuex-persistedstate": "^4.1.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue2": "^2.3.3",
+    "babel-eslint": "^10.0.3",
+    "eslint": "6.8.0",
+    "eslint-plugin-import": "^2.22.1",
+    "eslint-plugin-vue": "6.2.2",
+    "vite": "^4.5.14",
+    "vite-plugin-vue2": "^2.0.3",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "author": "Mantido e desenvolvido por Mplan Sistemas",
+  "license": "MIT"
+}

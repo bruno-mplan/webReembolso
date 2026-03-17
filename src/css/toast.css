@@ -1,0 +1,59 @@
+/* ============================================================
+   TOAST DESIGN SYSTEM - REFINED
+   Minimalismo e elegância total
+   ============================================================ */
+
+.Vue-Toastification__container {
+  padding: 1rem !important;
+  max-width: 420px !important;
+}
+
+.Vue-Toastification__toast {
+  background-color: #ffffff !important;
+  color: #1e293b !important;
+  border-radius: 12px !important;
+  padding: 1rem 1.25rem !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+  border: 1px solid oklch(0.92 0.005 230) !important;
+  min-height: auto !important;
+  font-family: var(--font-family-sans-serif) !important;
+  margin-bottom: 0.75rem !important;
+}
+
+.Vue-Toastification__toast-body {
+  font-size: 0.9rem !important;
+  font-weight: 500 !important;
+  color: var(--gray-800) !important;
+}
+
+.Vue-Toastification__icon {
+  margin-right: 12px !important;
+}
+
+/* Indicadores sutis de status */
+/* Indicadores sutis de status */
+.Vue-Toastification__toast--success { border-left: 4px solid #10b981 !important; }
+.Vue-Toastification__toast--error { border-left: 4px solid #ef4444 !important; }
+.Vue-Toastification__toast--warning { border-left: 4px solid #f59e0b !important; }
+.Vue-Toastification__toast--info { border-left: 4px solid #3b82f6 !important; }
+
+.Vue-Toastification__close-button {
+  color: var(--gray-300) !important;
+  font-size: 1.2rem !important;
+  opacity: 0.5 !important;
+}
+
+.Vue-Toastification__close-button:hover {
+  opacity: 1 !important;
+  color: var(--gray-500) !important;
+}
+
+.Vue-Toastification__progress-bar {
+  height: 3px !important;
+  opacity: 0.2 !important;
+}
+
+.Vue-Toastification__toast--success .Vue-Toastification__progress-bar { background-color: var(--success) !important; }
+.Vue-Toastification__toast--error .Vue-Toastification__progress-bar { background-color: var(--danger) !important; }
+.Vue-Toastification__toast--warning .Vue-Toastification__progress-bar { background-color: var(--warning) !important; }
+.Vue-Toastification__toast--info .Vue-Toastification__progress-bar { background-color: var(--primary-color) !important; }
